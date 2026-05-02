@@ -1,0 +1,22 @@
+experiment_name: inference_benchmark
+seed: 42
+
+checkpoint:
+  path: artifacts/models/resnet18_finetune/best.pt
+  architecture: resnet18
+  num_classes: 10
+
+data:
+  split_file: data/processed/splits.csv
+  split: test
+  image_size: 224
+
+benchmark:
+  device: cpu
+  batch_sizes: [1, 8, 32]
+  warmup_iterations: 20
+  timing_iterations: 200
+
+logging:
+  sqlite_path: artifacts/experiments.sqlite
+  output_csv: reports/latency_report.csv

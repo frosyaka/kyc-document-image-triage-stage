@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.env
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data
+data/raw/*
+data/processed/*
+data/splits/*
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+
+# Model artifacts
+artifacts/models/*
+!artifacts/models/.gitkeep
+
+# SQLite DBs
+artifacts/*.sqlite
+*.sqlite
+*.db
+
+# Heavy/generated predictions and local experiment outputs
+artifacts/predictions/*
+!artifacts/predictions/.gitkeep
+
+# Optional generated report artifacts
+reports/gradcam/*
+reports/figures/*.png
+reports/*.csv
+reports/*.json
+
+# Keep report directory placeholders and hand-written markdown reports
+!reports/.gitkeep
+!reports/figures/.gitkeep
+!reports/gradcam/.gitkeep
+!reports/*.md
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp

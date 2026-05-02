@@ -1,0 +1,18 @@
+﻿seed: 42
+
+checkpoint: artifacts/models/resnet18_frozen/best.pt
+
+device: cpu
+
+batch_sizes:
+  - 1
+  - 8
+  - 32
+
+image_size: 224
+
+num_warmup: 10
+num_iterations: 100
+
+output_csv: reports/latency_report.csv
+sqlite_path: artifacts/experiments.sqlite

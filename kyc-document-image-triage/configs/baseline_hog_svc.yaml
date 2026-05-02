@@ -1,0 +1,38 @@
+experiment_name: hog_svc
+seed: 42
+
+data:
+  dataset: tobacco3482
+  split_file: data/processed/splits.csv
+  image_size: 224
+  num_classes: 10
+
+baseline:
+  type: hog_linear_svc
+  grayscale: true
+  resize_height: 128
+  resize_width: 128
+  hog:
+    orientations: 9
+    pixels_per_cell: [8, 8]
+    cells_per_block: [2, 2]
+    block_norm: L2-Hys
+  classifier:
+    class_weight: balanced
+    max_iter: 5000
+
+quality_gate:
+  min_blur_score: 50.0
+  min_brightness: 30.0
+  max_brightness: 235.0
+  min_contrast: 10.0
+
+routing:
+  min_confidence: 0.70
+
+logging:
+  sqlite_path: artifacts/experiments.sqlite
+  save_predictions: true
+  save_confusion_matrix: true
+  model_output_path: artifacts/models/baseline_hog_svc.joblib
+  predictions_output_path: artifacts/predictions/test_predictions_hog_svc.csv

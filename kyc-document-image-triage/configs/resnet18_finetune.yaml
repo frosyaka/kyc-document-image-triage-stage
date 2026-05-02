@@ -1,0 +1,50 @@
+experiment_name: resnet18_finetune
+seed: 42
+
+data:
+  dataset: tobacco3482
+  split_file: data/processed/splits.csv
+  image_size: 224
+  num_classes: 10
+
+model:
+  architecture: resnet18
+  pretrained: true
+  freeze_backbone: true
+  unfreeze_layers:
+    - layer4
+  dropout: 0.2
+
+training:
+  epochs: 15
+  batch_size: 32
+  optimizer: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  scheduler: reduce_on_plateau
+  monitor: val_macro_f1
+  early_stopping_patience: 5
+  num_workers: 2
+
+augmentations:
+  random_rotation_degrees: 3
+  random_affine_translate: 0.03
+  random_affine_scale_min: 0.95
+  random_affine_scale_max: 1.05
+  brightness: 0.15
+  contrast: 0.15
+
+quality_gate:
+  min_blur_score: 50.0
+  min_brightness: 30.0
+  max_brightness: 235.0
+  min_contrast: 10.0
+
+routing:
+  min_confidence: 0.70
+
+logging:
+  sqlite_path: artifacts/experiments.sqlite
+  checkpoint_dir: artifacts/models/resnet18_finetune
+  save_predictions: true
+  save_confusion_matrix: true
